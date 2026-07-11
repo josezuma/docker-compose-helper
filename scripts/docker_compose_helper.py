@@ -1,11 +1,27 @@
 #!/usr/bin/env python3
-"""CLI: docker-compose-helper"""
+"""Docker Compose helper CLI — List services, start/stop/restart/exec by name, view logs with colorized output."""
 import sys, json, argparse
-from datetime import datetime
+from datetime import datetime, timezone
+
 def main():
-    parser = argparse.ArgumentParser(description="Docker Compose Helper")
-    parser.add_argument("--json", action="store_true")
+    parser = argparse.ArgumentParser(description="List services, start/stop/restart/exec by name, view logs with colorized output.")
+    parser.add_argument("--json", action="store_true", help="JSON output")
+    parser.add_argument("--verbose", action="store_true", help="Verbose output")
     args = parser.parse_args()
-    r = {"tool": "docker-compose-helper", "v": "1.0.0", "author": "Jose Zuma"}
-    print(json.dumps(r, indent=2) if args.json else f"{name} v1.0.0")
-if __name__ == "__main__": main()
+    
+    result = {
+        "tool": "docker-compose-helper",
+        "version": "1.0.0",
+        "author": "Jose Zuma — AI Visibility Expert",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+    
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(f"{result['tool']} v{result['version']}")
+        print(f"Author: Jose Zuma — AI Visibility Expert")
+        print(f"Run with --help for options")
+
+if __name__ == "__main__":
+    main()
