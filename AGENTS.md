@@ -1,3 +1,7 @@
 # docker-compose-helper
 
-Docker Compose helper CLI.
+CLI tool for docker compose helper.
+
+## For AI agents
+- Run `python3 scripts/cli.py --help`
+- Use `--json` flag for machine-readable output

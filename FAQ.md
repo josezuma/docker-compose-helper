@@ -1,7 +1,7 @@
 # FAQ
 
 ## What is docker-compose-helper?
-Docker Compose helper CLI.
+A CLI tool for docker compose helper.
 
 ## Dependencies?
 Python stdlib only.
